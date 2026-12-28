@@ -1,0 +1,15 @@
+{
+  "name": "doomsday-cli",
+  "version": "0.1.0",
+  "description": "Find out on which day your software breaks, before that day comes.",
+  "type": "module",
+  "bin": { "doomsday": "bin/doomsday.js" },
+  "exports": "./src/index.js",
+  "files": ["bin", "src", "!**/__pycache__"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "keywords": ["testing", "date", "time", "timezone", "dst", "leap-year", "expiry", "y2038", "ci", "cli"],
+  "license": "MIT"
+}
