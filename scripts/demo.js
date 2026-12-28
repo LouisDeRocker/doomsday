@@ -34,7 +34,9 @@ function renderLine(line, index) {
     }
     for (const word of part.matchAll(/\S+/g)) {
       const x = (24 + (column + word.index) * CELL).toFixed(1);
+      if (word[0] === '☠') active.add('s'); // wider than one cell in some fonts
       spans.push(`<tspan x="${x}"${active.size ? ` class="${[...active].join(' ')}"` : ''}>${escape(word[0])}</tspan>`);
+      active.delete('s');
     }
     column += part.length;
   }
@@ -50,7 +52,7 @@ writeFileSync(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 ${height}" width="780" role="img" aria-label="Doomsday finds three dates that break an example shop, each with the line that causes it">
 <style>
 text { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace; fill: #e6efec; animation: show .01s both; }
-.b { font-weight: 700 } .d { fill: #9fb5bd } .r { fill: #ff8078 } .g { fill: #7fd1a0 } .y { fill: #f0c75e }
+.b { font-weight: 700 } .d { fill: #9fb5bd } .r { fill: #ff8078 } .g { fill: #7fd1a0 } .y { fill: #f0c75e } .s { font-size: 10px }
 @keyframes show { from { opacity: 0 } to { opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { text { animation: none } }
 </style>
