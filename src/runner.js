@@ -98,7 +98,7 @@ export async function run({ command, cwd, epoch, tz, clocks, pins = [], base = n
     });
     const log = await readFile(path.join(dir, 'clock.log'), 'utf8').catch(() => '');
     const entries = (kind) => [
-      ...new Set(log.split('\n').filter((l) => l.startsWith(`${kind} `)).map((l) => l.slice(kind.length + 1))),
+      ...new Set(log.split(/\r?\n/).filter((l) => l.startsWith(`${kind} `)).map((l) => l.slice(kind.length + 1))),
     ];
     // Reports are meant to be shared: leave out where the project lives on this computer.
     const output = [root, cwd].reduce((text, folder) => text.replaceAll(folder + path.sep, ''), result.output);

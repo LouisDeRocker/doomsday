@@ -11,7 +11,7 @@ const DATE = '2028-02-29T12:00:00Z';
 const evaluate = async (code, options) => {
   const result = await at([PYTHON, 'main.py'], project({ 'main.py': code }), DATE, options);
   assert.equal(result.code, 0, result.output);
-  return result;
+  return { ...result, output: result.output.replaceAll('\r\n', '\n') };
 };
 
 test('every way to ask for the time is shifted', { skip }, async () => {

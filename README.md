@@ -2,6 +2,7 @@
 
 **Find out on which day your software breaks, before that day comes.**
 
+[![npm](https://img.shields.io/npm/v/doomsday-cli)](https://www.npmjs.com/package/doomsday-cli)
 [![CI](https://github.com/LouisDeRocker/doomsday/actions/workflows/ci.yml/badge.svg)](https://github.com/LouisDeRocker/doomsday/actions/workflows/ci.yml)
 ![The badge of the example shop: doomsday on 14 March 2027](docs/badge.svg)
 
@@ -20,18 +21,21 @@ of code is to blame.
 In a project with tests in Node.js or Python:
 
 ```sh
-npx github:LouisDeRocker/doomsday
+npx doomsday-cli
 ```
 
 That is all. It picks up `npm test` or `pytest` by itself, never changes your
 files, and leaves the clock of your computer alone. You need Node.js 22 or newer.
 
 ```sh
-npx github:LouisDeRocker/doomsday npm run test:unit       # run something else
-npx github:LouisDeRocker/doomsday --html report.html      # a calendar to share
-npx github:LouisDeRocker/doomsday --jobs 4                # faster, if your tests can run side by side
-npx github:LouisDeRocker/doomsday --help
+npx doomsday-cli npm run test:unit    # run something else
+npx doomsday-cli --html report.html   # a calendar to share
+npx doomsday-cli --jobs 4             # faster, if your tests can run side by side
+npx doomsday-cli --help
 ```
+
+Using it more often? Run `npm install --save-dev doomsday-cli`, and from then on
+`npx doomsday` is enough.
 
 No tests? Any command that exits with an error when something is wrong will do,
 such as a build or a script.
@@ -103,8 +107,8 @@ All inputs are described in [action.yml](action.yml).
 **Add your own dates.** A pack is one small file. This creates one that works:
 
 ```sh
-npx github:LouisDeRocker/doomsday new-pack school-years
-npx github:LouisDeRocker/doomsday --pack ./school-years.mjs
+npx doomsday-cli new-pack school-years
+npx doomsday-cli --pack ./school-years.mjs
 ```
 
 ```js
@@ -145,7 +149,8 @@ or PHP that can name the guilty line, tax years, sports seasons. See
 - A database's own `NOW()` and programs written in Go or Rust keep the real time.
 - Tests that pin their own date, with Jest, Vitest, sinon, freezegun or
   time-machine, keep working and keep their date.
-- Built and tested on Linux. CI also runs on macOS. Windows has not been tried yet.
+- It is tested on Linux, macOS and Windows. On Windows, Python cannot see the clocks
+  change during a run, so check those nights on another system.
 
 ## Licence
 

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { guessCommand, main, parseArguments, parseTime } from '../src/cli.js';
 import { renderBadge } from '../src/reporters/badge.js';
 import { renderHtml } from '../src/reporters/html.js';
@@ -56,6 +57,18 @@ describe('command line', { concurrency: 4 }, () => {
     assert.doesNotMatch(read('r.html'), /<b>licence/);
     assert.match(read('b.svg'), /14 Mar 2027 \(10 weeks\)/);
     assert.match(read('r.md'), /### ☠ 14 Mar 2027, 09:00/);
+  });
+
+  test('the example shop breaks on leap day, through its own npm test', async () => {
+    const shop = fileURLToPath(new URL('../examples/shop', import.meta.url));
+    const { code, stdout } = await cli(shop, '--from', '2027-06-01', '--tz', 'UTC', '--only', 'leap-days', '--jobs', '2');
+    // The coupon has expired by then, so the shop cannot be judged from there.
+    assert.equal(code, 2);
+    assert.equal(stdout, '');
+    const report = await cli(shop, '--from', '2026-12-28', '--tz', 'UTC', '--only', 'leap-days', '--jobs', '2');
+    assert.equal(report.code, 1);
+    assert.match(report.stdout, /src\/coupons\.js:7/);
+    assert.match(report.stdout, /29 Feb 2028, 00:00[\s\S]*src\/subscriptions\.js:2/);
   });
 
   test('--fail-within only fails for problems that are near', async () => {

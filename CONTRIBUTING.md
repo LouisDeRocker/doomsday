@@ -21,7 +21,6 @@ Some Python tests are skipped until you run `pip install freezegun time-machine`
 - **A clock** for another language. See [docs/writing-clocks.md](docs/writing-clocks.md).
 - **A test runner whose errors read badly.** Add its output to the headline test in
   `test/scan.test.js` and teach `src/output.js` to read it.
-- **Windows.** Nobody has tried it yet.
 
 ## A few rules
 

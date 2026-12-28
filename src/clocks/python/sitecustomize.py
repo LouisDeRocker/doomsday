@@ -33,7 +33,7 @@ def _install():
     stdlib = os.path.realpath(sysconfig.get_paths()["stdlib"])
     seen = set()
     open_file, write, close = os.open, os.write, os.close
-    flags = os.O_WRONLY | os.O_APPEND | os.O_CREAT
+    flags = os.O_WRONLY | os.O_APPEND | os.O_CREAT | getattr(os, "O_BINARY", 0)
 
     def log(line):
         try:

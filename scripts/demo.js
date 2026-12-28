@@ -43,7 +43,7 @@ function renderLine(line, index) {
   return `<text y="${62 + index * LINE}" style="animation-delay:${delay.toFixed(2)}s">${spans.join('')}</text>`;
 }
 
-const lines = ['\u001b[1m$ npx github:LouisDeRocker/doomsday\u001b[22m', ...output.trimEnd().split('\n')];
+const lines = ['\u001b[1m$ npx doomsday-cli\u001b[22m', ...output.trimEnd().split('\n')];
 const height = 62 + lines.length * LINE + 6;
 writeFileSync(
   `${root}/docs/demo.svg`,
