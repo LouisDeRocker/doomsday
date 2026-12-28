@@ -31,23 +31,27 @@ export function killAll() {
  * @param {string} options.tz          IANA time zone.
  * @param {Array} options.clocks       Clock modules, see docs/writing-clocks.md.
  * @param {string[]} [options.pins]    Clock reads ("file:line") that get the real time anyway.
+ * @param {number|null} [options.base] What "the real time" is for those reads. null = the actual time.
  * @param {boolean} [options.trace]    Record which lines read the clock.
  * @param {number} [options.timeout]   Milliseconds.
  */
-export async function run({ command, cwd, epoch, tz, clocks, pins = [], trace = false, timeout = 0 }) {
+export async function run({ command, cwd, epoch, tz, clocks, pins = [], base = null, trace = false, timeout = 0 }) {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'doomsday-'));
   // When Doomsday itself runs under a fake clock, Date.now() is shifted but the child's clock is not.
   const outer = Number(process.env.DOOMSDAY_OFFSET ?? 0);
+  const offsetTo = (moment) => String(moment === null ? outer : Math.round(moment - Date.now() + outer));
   const started = performance.now();
+  const root = await realpath(cwd);
   const env = {
     CI: 'true', // keeps test runners out of watch mode and stops them writing snapshots
     ...process.env,
     TURBO_FORCE: 'true', // a cached result says nothing about another date
     NX_SKIP_NX_CACHE: 'true',
     TZ: tz,
-    DOOMSDAY_OFFSET: String(epoch === null ? outer : Math.round(epoch - Date.now() + outer)),
+    DOOMSDAY_OFFSET: offsetTo(epoch),
+    DOOMSDAY_PIN_OFFSET: offsetTo(base),
     DOOMSDAY_DIR: dir,
-    DOOMSDAY_ROOT: await realpath(cwd),
+    DOOMSDAY_ROOT: root,
     DOOMSDAY_PINS: JSON.stringify(pins),
     DOOMSDAY_TRACE: trace ? '1' : '0',
   };
@@ -98,7 +102,9 @@ export async function run({ command, cwd, epoch, tz, clocks, pins = [], trace = 
     const entries = (kind) => [
       ...new Set(log.split('\n').filter((l) => l.startsWith(`${kind} `)).map((l) => l.slice(kind.length + 1))),
     ];
-    return { ...result, loaded: entries('load'), conflicts: entries('conflict'), sites: entries('read') };
+    // Reports are meant to be shared: leave out where the project lives on this computer.
+    const output = [root, cwd].reduce((text, folder) => text.replaceAll(folder + path.sep, ''), result.output);
+    return { ...result, output, loaded: entries('load'), conflicts: entries('conflict'), sites: entries('read') };
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

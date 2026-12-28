@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doomsday report</title>
+<style>
+@font-face { font-family: Rokkitt; font-weight: 700; src: url(data:font/woff2;base64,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) format('woff2'); }
+
+:root { color-scheme: light dark; --wall: #c9dbd6; --ink: #17324d; --quiet: #44596b; --paper: #fff; --print: #17324d; --red: #c8202f; --redtext: #a81523; --line: #9db8b1; --edge: #dfe6e4; }
+@media (prefers-color-scheme: dark) { :root { --wall: #16302d; --ink: #e6efec; --quiet: #a9bfb9; --paper: #f4f6f3; --redtext: #ff9a94; --line: #36544f; --edge: #c5cec9; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 1.0625rem/1.55 system-ui, sans-serif; }
+main { max-width: 68rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 2.5rem); }
+h1, h2, h3, .sheet { font-family: Rokkitt, Rockwell, Georgia, serif; font-weight: 700; }
+h1 { font-size: clamp(2.5rem, 6.5vw, 4.75rem); line-height: .98; letter-spacing: -.015em; margin: 0 0 1.25rem; text-wrap: balance; }
+h2 { font-size: 2rem; line-height: 1.1; margin: 0 0 .5rem; }
+h3 { font-size: 1.6rem; line-height: 1.15; margin: 0 0 .4rem; }
+p { margin: 0 0 .75rem; max-width: 65ch; overflow-wrap: anywhere; }
+.lead { font-size: 1.25rem; }
+.quiet, footer { color: var(--quiet); }
+section { margin-top: clamp(3rem, 8vw, 5.5rem); }
+header { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.sheet { width: 17rem; background: var(--paper); color: var(--print); display: grid; justify-items: center; padding: 2.6rem 1rem 1.2rem; position: relative; border-radius: 3px;
+  box-shadow: 0 4px 0 -1px var(--edge), 0 5px 0 -1px var(--print), 0 9px 0 -2px var(--edge), 0 10px 0 -2px var(--print), 0 14px 0 -3px var(--edge); }
+.sheet::before { content: ''; position: absolute; inset: 0 0 auto; height: 1.5rem; background: var(--print); border-radius: 3px 3px 0 0; }
+.month { font-size: 1.6rem; line-height: 1.1; }
+.day { font-size: 12.5rem; line-height: .8; padding: .11em 0 .02em; letter-spacing: -.04em; font-variant-numeric: lining-nums; }
+.weekday { font-size: 1.5rem; }
+.red .day, .red .weekday { color: var(--red); }
+.small { width: 8rem; padding: 1.4rem .5rem .6rem; }
+.small::before { height: .75rem; }
+.small .month { font-size: .95rem; } .small .day { font-size: 5rem; } .small .weekday { font-size: .95rem; }
+article { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; align-items: start; margin-top: 2.25rem; }
+figure { margin: 0 0 1rem; min-width: 0; }
+figcaption { font-weight: 600; }
+pre { margin: .25rem 0 0; padding: .7rem .9rem; overflow-x: auto; background: var(--paper); color: var(--print); border-radius: 3px; font: .9rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
+summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.scroll { overflow-x: auto; margin-top: 1.5rem; }
+table { border-collapse: collapse; width: 100%; min-width: 46rem; font-variant-numeric: tabular-nums; }
+thead th { font-weight: 500; color: var(--quiet); text-align: left; padding: 0 .3rem .4rem; }
+tbody th { font: 700 1.5rem/1 Rokkitt, Rockwell, Georgia, serif; text-align: left; padding: .8rem .75rem .8rem 0; vertical-align: top; }
+td { width: 7.4%; padding: .45rem .15rem; vertical-align: top; }
+tbody tr { border-top: 1px solid var(--line); }
+td button { font: inherit; font-weight: 600; min-width: 1.9rem; height: 1.9rem; padding: 0 .3rem; margin: 1px; border: 0; border-radius: 3px; background: none; color: var(--ink); cursor: default; }
+td .pass { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--quiet); font-weight: 400; }
+td .fail { background: var(--red); color: #fff; }
+td .flaky { outline: 2px dotted var(--redtext); outline-offset: -2px; }
+td .skipped { opacity: .55; font-weight: 400; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+#note { position: fixed; z-index: 1; max-width: min(24rem, 90vw); padding: .5rem .75rem; background: var(--print); color: #fff; border-radius: 3px; white-space: pre-line; font-size: .95rem; pointer-events: none; }
+a { color: inherit; }
+footer { margin-top: 4rem; font-size: 1rem; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+@media (max-width: 46rem) { header { grid-template-columns: minmax(0, 1fr); } .sheet:not(.small) { width: 13rem; } .sheet:not(.small) .day { font-size: 9rem; } article { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; } }
+
+</style>
+</head>
+<body><main>
+<header><div class="sheet red" aria-hidden="true">
+    <span class="month">March 2027</span><span class="day">14</span><span class="weekday">Sunday</span>
+  </div>
+    <div><h1>This breaks <span data-countdown="1805011200000">in 76 days</span></h1>
+    <p class="lead">the SPRING coupon gives no discount</p>
+    <p>2 more problems are waiting behind it.</p></div></header>
+<section aria-labelledby="problems"><h2 id="problems">The 3 things that break</h2><article><div class="sheet red small" aria-hidden="true">
+    <span class="month">March 2027</span><span class="day">14</span><span class="weekday">Sunday</span>
+  </div><div>
+    <h3>14 Mar 2027, 09:00</h3>
+    <p>the SPRING coupon gives no discount</p>
+    <p class="quiet">Breaks in 76 days, and on every later date that was tested.</p>
+    <p>It passes as soon as this line gets today&#39;s date:</p><figure><figcaption>src/coupons.js, line 7</figcaption><pre><code>if (!coupon || new Date() &gt;= coupon.expires) return price;</code></pre></figure>
+    <details><summary>Show the output on that date</summary><pre>  type: &#39;test&#39;
+  location: &#39;test/shop.test.js:7:1&#39;
+  failureType: &#39;testCodeFailure&#39;
+  error: |-
+    the SPRING coupon gives no discount
+    
+    50 !== 40
+    
+  code: &#39;ERR_ASSERTION&#39;
+  name: &#39;AssertionError&#39;
+  expected: 40
+  actual: 50
+  operator: &#39;strictEqual&#39;
+  stack: |-
+    TestContext.&lt;anonymous&gt; (file://test/shop.test.js:8:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: a subscription ends in the month it started
+ok 2 - a subscription ends in the month it started
+  ---
+  duration_ms: 0.544459
+  type: &#39;test&#39;
+  ...
+# Subtest: a reminder comes at the same time tomorrow
+ok 3 - a reminder comes at the same time tomorrow</pre></details>
+  </div></article>
+<article><div class="sheet red small" aria-hidden="true">
+    <span class="month">March 2027</span><span class="day">27</span><span class="weekday">Saturday</span>
+  </div><div>
+    <h3>27 Mar 2027, 02:00</h3>
+    <p>the reminder comes at the wrong hour</p>
+    <p class="quiet">Breaks in 89 days, fine again by 28 Mar 2027.</p>
+    <p>It passes as soon as this line gets today&#39;s date:</p><figure><figcaption>src/reminders.js, line 5</figcaption><pre><code>const now = new Date();</code></pre></figure><p>Also breaks on:</p><ul><li>30 Oct 2027, 13:00: Day before the clocks go back</li><li>31 Oct 2027, 02:30: Half an hour before the clocks go back</li></ul>
+    <details><summary>Show the output on that date</summary><pre>  type: &#39;test&#39;
+  location: &#39;test/shop.test.js:16:1&#39;
+  failureType: &#39;testCodeFailure&#39;
+  error: |-
+    the reminder comes at the wrong hour
+    
+    3 !== 2
+    
+  code: &#39;ERR_ASSERTION&#39;
+  name: &#39;AssertionError&#39;
+  expected: 2
+  actual: 3
+  operator: &#39;strictEqual&#39;
+  stack: |-
+    TestContext.&lt;anonymous&gt; (file://test/shop.test.js:18:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 2
+# fail 1
+# cancelled 0</pre></details>
+  </div></article>
+<article><div class="sheet red small" aria-hidden="true">
+    <span class="month">February 2028</span><span class="day">29</span><span class="weekday">Tuesday</span>
+  </div><div>
+    <h3>29 Feb 2028, 00:00</h3>
+    <p>the subscription ends in the wrong month</p>
+    <p class="quiet">Breaks in 428 days, fine again by 1 Mar 2028.</p>
+    <p>It passes as soon as this line gets today&#39;s date:</p><figure><figcaption>src/subscriptions.js, line 2</figcaption><pre><code>const start = new Date();</code></pre></figure>
+    <details><summary>Show the output on that date</summary><pre>  type: &#39;test&#39;
+  location: &#39;test/shop.test.js:11:1&#39;
+  failureType: &#39;testCodeFailure&#39;
+  error: |-
+    the subscription ends in the wrong month
+    
+    2 !== 1
+    
+  code: &#39;ERR_ASSERTION&#39;
+  name: &#39;AssertionError&#39;
+  expected: 1
+  actual: 2
+  operator: &#39;strictEqual&#39;
+  stack: |-
+    TestContext.&lt;anonymous&gt; (file://test/shop.test.js:13:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a reminder comes at the same time tomorrow
+ok 3 - a reminder comes at the same time tomorrow
+  ---
+  duration_ms: 0.28676
+  type: &#39;test&#39;
+  ...</pre></details>
+  </div></article></section>
+<section aria-labelledby="dates"><h2 id="dates">Every date that was tried</h2>
+  <p>Red days break, struck out days are fine. Point at a day to see why it was picked.</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Year</th><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Mar</th><th scope="col">Apr</th><th scope="col">May</th><th scope="col">Jun</th><th scope="col">Jul</th><th scope="col">Aug</th><th scope="col">Sep</th><th scope="col">Oct</th><th scope="col">Nov</th><th scope="col">Dec</th></tr></thead><tbody>
+  <tr><th scope="row">2026</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><button class="pass" data-note="12:00 Pacific/Kiritimati: Noon on Kiritimati, the first to see a new day (UTC+14) (fine)
+08:00 Asia/Tokyo: Morning in Tokyo, still yesterday in UTC (fine)
+00:15: Just after midnight (fine)
+12:00 Asia/Kolkata: Noon in Kolkata, half an hour off (UTC+5:30) (fine)
+10:00: Tomorrow (fine)
+23:45: Just before midnight (fine)
+18:00 America/Los_Angeles: Evening in Los Angeles, already tomorrow in UTC (fine)" aria-label="29, fine. 12:00 Pacific/Kiritimati: Noon on Kiritimati, the first to see a new day (UTC+14) (fine)
+08:00 Asia/Tokyo: Morning in Tokyo, still yesterday in UTC (fine)
+00:15: Just after midnight (fine)
+12:00 Asia/Kolkata: Noon in Kolkata, half an hour off (UTC+5:30) (fine)
+10:00: Tomorrow (fine)
+23:45: Just before midnight (fine)
+18:00 America/Los_Angeles: Evening in Los Angeles, already tomorrow in UTC (fine)">29</button><button class="pass" data-note="12:00: Last day of this month (fine)" aria-label="31, fine. 12:00: Last day of this month (fine)">31</button></td></tr>
+<tr><th scope="row">2027</th><td><button class="pass" data-note="00:00: First of next month, midnight (fine)" aria-label="1, fine. 00:00: First of next month, midnight (fine)">1</button><button class="pass" data-note="10:00: One week from now (fine)" aria-label="4, fine. 10:00: One week from now (fine)">4</button><button class="pass" data-note="10:00: 30 days from now (fine)" aria-label="27, fine. 10:00: 30 days from now (fine)">27</button><button class="pass" data-note="12:00: 31 January: a month later does not exist (fine)" aria-label="31, fine. 12:00: 31 January: a month later does not exist (fine)">31</button></td><td></td><td><button class="fail" data-note="12:00: Day before the clocks go forward (breaks)" aria-label="27, breaks. 12:00: Day before the clocks go forward (breaks)">27</button><button class="fail" data-note="01:30: Half an hour before the clocks go forward (breaks)
+03:30: Half an hour after the clocks go forward (breaks)
+10:00: 90 days from now (breaks)" aria-label="28, breaks. 01:30: Half an hour before the clocks go forward (breaks)
+03:30: Half an hour after the clocks go forward (breaks)
+10:00: 90 days from now (breaks)">28</button><button class="fail" data-note="12:00: 31 March: a month earlier does not exist (breaks)" aria-label="31, breaks. 12:00: 31 March: a month earlier does not exist (breaks)">31</button></td><td></td><td></td><td><button class="fail" data-note="10:00: 180 days from now (breaks)" aria-label="26, breaks. 10:00: 180 days from now (breaks)">26</button></td><td></td><td></td><td></td><td><button class="fail" data-note="13:00: Day before the clocks go back (breaks)" aria-label="30, breaks. 13:00: Day before the clocks go back (breaks)">30</button><button class="fail" data-note="02:30: Half an hour before the clocks go back (breaks)
+02:30: Half an hour after the clocks go back (breaks)" aria-label="31, breaks. 02:30: Half an hour before the clocks go back (breaks)
+02:30: Half an hour after the clocks go back (breaks)">31</button></td><td></td><td><button class="fail" data-note="10:00: A year from now (breaks)" aria-label="29, breaks. 10:00: A year from now (breaks)">29</button><button class="fail" data-note="12:00: Next New Year&#39;s Eve (breaks)" aria-label="31, breaks. 12:00: Next New Year&#39;s Eve (breaks)">31</button></td></tr>
+<tr><th scope="row">2028</th><td><button class="fail" data-note="00:00: The new year after that, midnight (breaks)" aria-label="1, breaks. 00:00: The new year after that, midnight (breaks)">1</button></td><td><button class="fail" data-note="12:00: Day before leap day (breaks)" aria-label="28, breaks. 12:00: Day before leap day (breaks)">28</button><button class="fail" data-note="12:00: Leap day (breaks)" aria-label="29, breaks. 12:00: Leap day (breaks)">29</button></td><td><button class="fail" data-note="12:00: Day after leap day (breaks)" aria-label="1, breaks. 12:00: Day after leap day (breaks)">1</button></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><button class="fail" data-note="10:00: Two years from now (breaks)" aria-label="28, breaks. 10:00: Two years from now (breaks)">28</button><button class="fail" data-note="12:00: Day 366 of the year (breaks)" aria-label="31, breaks. 12:00: Day 366 of the year (breaks)">31</button></td></tr>
+<tr><th scope="row">2031</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><button class="fail" data-note="10:00: Five years from now (breaks)" aria-label="29, breaks. 10:00: Five years from now (breaks)">29</button></td></tr>
+<tr><th scope="row">2038</th><td><button class="fail" data-note="04:14: 32-bit clocks overflow (breaks)" aria-label="19, breaks. 04:14: 32-bit clocks overflow (breaks)">19</button></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody></table></div></section>
+<footer>
+
+<p>Tested <code>npm test</code> on 31 dates, seen from 28 Dec 2026 in Europe/Brussels. It took 125 runs and 37 s.</p>
+<p>Made with <a href="https://github.com/LouisDeRocker/doomsday">Doomsday</a>.</p>
+</footer>
+</main>
+<div id="note" role="status" hidden></div>
+<script>
+const target = document.querySelector('[data-countdown]');
+if (target) {
+  const midnight = (d) => new Date(d).setHours(0, 0, 0, 0);
+  const days = Math.round((midnight(Number(target.dataset.countdown)) - midnight(Date.now())) / 864e5);
+  const count = Math.abs(days).toLocaleString('en');
+  target.textContent = days > 1 ? 'in ' + count + ' days' : days === 1 ? 'tomorrow' : days === 0 ? 'today' : count + (days === -1 ? ' day ago' : ' days ago');
+  if (days < 0) target.parentNode.firstChild.textContent = 'This broke ';
+}
+const note = document.getElementById('note');
+const show = (event) => {
+  const button = event.target.closest('[data-note]');
+  note.hidden = !button;
+  if (!button) return;
+  note.textContent = button.dataset.note;
+  const box = button.getBoundingClientRect();
+  note.style.left = Math.max(8, Math.min(box.left, innerWidth - note.offsetWidth - 8)) + 'px';
+  note.style.top = (box.bottom + note.offsetHeight + 14 > innerHeight ? box.top - note.offsetHeight - 6 : box.bottom + 6) + 'px';
+};
+for (const type of ['pointerover', 'focusin']) addEventListener(type, show);
+addEventListener('scroll', () => { note.hidden = true; }, true);
+</script>
+</body></html>

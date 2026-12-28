@@ -15,6 +15,7 @@
 
   const realNow = Date.now;
   const offset = Number(env.DOOMSDAY_OFFSET);
+  const pinOffset = Number(env.DOOMSDAY_PIN_OFFSET || 0);
   const root = env.DOOMSDAY_ROOT || process.cwd();
   const pins = new Set(JSON.parse(env.DOOMSDAY_PINS || '[]'));
   const tracing = env.DOOMSDAY_TRACE === '1';
@@ -70,7 +71,7 @@
         seen.add(site);
         log(`read ${site}`);
       }
-      return pins.has(site) ? real : real + offset;
+      return real + (pins.has(site) ? pinOffset : offset);
     } finally {
       busy = false;
     }

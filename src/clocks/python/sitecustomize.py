@@ -19,8 +19,7 @@ def _install():
 
     env = os.environ
     offset = int(env["DOOMSDAY_OFFSET"])
-    offset_s = offset / 1000
-    offset_ns = offset * 1_000_000
+    pin_offset = int(env.get("DOOMSDAY_PIN_OFFSET") or 0)
     root = os.path.realpath(env.get("DOOMSDAY_ROOT") or os.getcwd())
     pins = set(json.loads(env.get("DOOMSDAY_PINS") or "[]"))
     tracing = env.get("DOOMSDAY_TRACE") == "1"
@@ -67,14 +66,15 @@ def _install():
             frame = frame.f_back
         return dependency
 
-    def shifted():
+    def current_offset():
+        """Milliseconds to add for whoever is asking."""
         if not watching:
-            return True
+            return offset
         site = call_site()
         if tracing and site and site not in seen:
             seen.add(site)
             log("read " + site)
-        return site not in pins
+        return pin_offset if site in pins else offset
 
     real = {
         name: getattr(time, name)
@@ -82,10 +82,10 @@ def _install():
     }
 
     def fake_time():
-        return real["time"]() + offset_s if shifted() else real["time"]()
+        return real["time"]() + current_offset() / 1000
 
     def fake_time_ns():
-        return real["time_ns"]() + offset_ns if shifted() else real["time_ns"]()
+        return real["time_ns"]() + current_offset() * 1_000_000
 
     def fake_localtime(seconds=None):
         return real["localtime"](fake_time() if seconds is None else seconds)
@@ -177,7 +177,7 @@ def _install():
                     _time_machine.patch = lambda: (uninstall(), patch())
                     _time_machine.unpatch = lambda: (unpatch(), install())
                     install()
-                else:  # Versions before 3 never put the originals back.
+                else:  # Old versions never put the originals back.
                     log("conflict time-machine")
             return None
 

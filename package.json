@@ -6,10 +6,14 @@
   "bin": { "doomsday": "bin/doomsday.js" },
   "exports": "./src/index.js",
   "files": ["bin", "src", "!**/__pycache__"],
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=22" },
   "scripts": {
-    "test": "node --test \"test/*.test.js\""
+    "test": "node --test test/*.test.js",
+    "demo": "node scripts/demo.js"
   },
   "keywords": ["testing", "date", "time", "timezone", "dst", "leap-year", "expiry", "y2038", "ci", "cli"],
-  "license": "MIT"
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/LouisDeRocker/doomsday.git" },
+  "homepage": "https://github.com/LouisDeRocker/doomsday#readme",
+  "bugs": "https://github.com/LouisDeRocker/doomsday/issues"
 }

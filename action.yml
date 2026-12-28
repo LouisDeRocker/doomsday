@@ -1,0 +1,44 @@
+name: Doomsday
+description: Find out on which day your tests break, before that day comes.
+branding:
+  icon: calendar
+  color: red
+inputs:
+  command:
+    description: What to run. Left empty, your npm test or pytest.
+    default: ''
+  packs:
+    description: Extra date packs, separated by spaces.
+    default: ''
+  options:
+    description: Other command line options, for example "--time-limit 20m --jobs 2".
+    default: ''
+  issue-within:
+    description: Open an issue when something breaks within this time. "never" switches it off.
+    default: 90d
+  token:
+    description: Used to open and update the issue.
+    default: ${{ github.token }}
+  working-directory:
+    description: Where the project is.
+    default: .
+outputs:
+  next:
+    description: When the next problem starts (ISO 8601), or empty.
+    value: ${{ steps.run.outputs.next }}
+  report:
+    description: Path of the HTML report, for upload-artifact.
+    value: ${{ steps.run.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: node "$GITHUB_ACTION_PATH/action/run.js"
+      env:
+        INPUT_COMMAND: ${{ inputs.command }}
+        INPUT_PACKS: ${{ inputs.packs }}
+        INPUT_OPTIONS: ${{ inputs.options }}
+        INPUT_ISSUE_WITHIN: ${{ inputs.issue-within }}
+        INPUT_TOKEN: ${{ inputs.token }}
