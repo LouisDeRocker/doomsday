@@ -4,7 +4,7 @@ import path from 'node:path';
 const TEST_FILE = /(^|\/)(__tests__|tests?|specs?)\/|[._-](test|spec)\.\w+$|(^|\/)(test_[^/]*|conftest)\.py$/i;
 
 export function kindOf(site) {
-  if (site.startsWith('../') || /(^|\/)(node_modules|site-packages|dist-packages)\//.test(site)) return 'dependency';
+  if (/^(\.\.\/|\/|[a-z]:)/i.test(site) || /(^|\/)(node_modules|site-packages|dist-packages)\//.test(site)) return 'dependency';
   return TEST_FILE.test(site.replace(/:\d+$/, '')) ? 'test' : 'app';
 }
 

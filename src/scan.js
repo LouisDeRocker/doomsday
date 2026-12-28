@@ -199,6 +199,7 @@ export async function scan({
     command,
     now,
     tz,
+    platform: process.platform,
     runs,
     ms: Math.round(performance.now() - started),
     complete: moments.every((m) => m.status !== 'skipped'),

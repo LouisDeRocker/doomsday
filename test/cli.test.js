@@ -75,12 +75,12 @@ describe('command line', { concurrency: 4 }, () => {
   test('it refuses to judge what it cannot test', async () => {
     const attempts = await Promise.all([
       cli(project({})),
-      cli(project({}), 'true'),
+      cli(project({ 'quiet.cmd': '@exit /b 0', quiet: '' }), ...(process.platform === 'win32' ? ['.\\quiet.cmd'] : ['true'])),
       cli(project({}), 'node', '-e', 'console.log("already broken"); process.exit(3)'),
       cli(project({}), 'no-such-command-here'),
-      cli(project({}), '--tz', 'Mars', 'true'),
-      cli(project({}), '--from', '2027-02-30', 'true'),
-      cli(project({}), '--jobs', '0', 'true'),
+      cli(project({}), '--tz', 'Mars', 'node'),
+      cli(project({}), '--from', '2027-02-30', 'node'),
+      cli(project({}), '--jobs', '0', 'node'),
     ]);
     assert.deepEqual(attempts.map((a) => a.code), attempts.map(() => 2));
     const expected = [

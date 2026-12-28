@@ -18,6 +18,11 @@ def _install():
     import time
 
     env = os.environ
+    if sys.platform == "win32":
+        # Windows does not know names like Europe/Brussels. Give it the offset of this moment instead.
+        minutes = int(env.get("DOOMSDAY_UTC_OFFSET") or 0)
+        env["TZ"] = "DMY%s%02d:%02d" % ("-" if minutes > 0 else "+", abs(minutes) // 60, abs(minutes) % 60)
+
     offset = int(env["DOOMSDAY_OFFSET"])
     pin_offset = int(env.get("DOOMSDAY_PIN_OFFSET") or 0)
     root = os.path.realpath(env.get("DOOMSDAY_ROOT") or os.getcwd())
@@ -49,7 +54,10 @@ def _install():
         installed = "site-packages" in full or "dist-packages" in full
         if full.startswith(_HERE) or (full.startswith(stdlib) and not installed):
             return None
-        relative = os.path.relpath(full, root).replace(os.sep, "/")
+        try:
+            relative = os.path.relpath(full, root).replace(os.sep, "/")
+        except ValueError:  # Another drive on Windows.
+            return full.replace(os.sep, "/"), False
         return relative, not (installed or relative.startswith(".."))
 
     def call_site():

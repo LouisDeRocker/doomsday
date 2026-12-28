@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import node from '../src/clocks/node.js';
@@ -7,7 +7,7 @@ import { run } from '../src/runner.js';
 
 /** Create a throwaway project from { 'path/to/file': 'contents' }. */
 export function project(files) {
-  const dir = mkdtempSync(path.join(os.tmpdir(), 'doomsday-test-'));
+  const dir = realpathSync.native(mkdtempSync(path.join(os.tmpdir(), 'doomsday-test-')));
   for (const [name, contents] of Object.entries(files)) {
     mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
     writeFileSync(path.join(dir, name), contents);

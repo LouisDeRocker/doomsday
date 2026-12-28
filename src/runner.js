@@ -1,17 +1,19 @@
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { startable } from './command.js';
+import { offsetAt } from './time.js';
 
 const MAX_OUTPUT = 2_000_000;
 const windows = process.platform === 'win32';
 const running = new Set();
 
-/** Stop the command and everything it started. */
+/** Stop the command and everything it started. Windows only allows that while the command still runs. */
 function killTree(child) {
   try {
-    if (windows) spawn('taskkill', ['/pid', String(child.pid), '/t', '/f'], { stdio: 'ignore' });
-    else process.kill(-child.pid, 'SIGKILL');
+    if (!windows) process.kill(-child.pid, 'SIGKILL');
+    else if (child.exitCode === null) spawnSync('taskkill', ['/pid', String(child.pid), '/t', '/f']);
   } catch {
     // Already gone.
   }
@@ -48,6 +50,7 @@ export async function run({ command, cwd, epoch, tz, clocks, pins = [], base = n
     TURBO_FORCE: 'true', // a cached result says nothing about another date
     NX_SKIP_NX_CACHE: 'true',
     TZ: tz,
+    DOOMSDAY_UTC_OFFSET: String(offsetAt(epoch ?? Date.now(), tz)),
     DOOMSDAY_OFFSET: offsetTo(epoch),
     DOOMSDAY_PIN_OFFSET: offsetTo(base),
     DOOMSDAY_DIR: dir,
@@ -59,13 +62,8 @@ export async function run({ command, cwd, epoch, tz, clocks, pins = [], base = n
 
   try {
     const result = await new Promise((resolve, reject) => {
-      const child = spawn(command[0], command.slice(1), {
-        cwd,
-        env,
-        stdio: ['ignore', 'pipe', 'pipe'],
-        detached: !windows,
-        shell: windows,
-      });
+      const { file, args, options } = startable(command, { cwd, env });
+      const child = spawn(file, args, { ...options, cwd, env, stdio: ['ignore', 'pipe', 'pipe'] });
       running.add(child);
       let output = '';
       let timedOut = false;
@@ -106,6 +104,6 @@ export async function run({ command, cwd, epoch, tz, clocks, pins = [], base = n
     const output = [root, cwd].reduce((text, folder) => text.replaceAll(folder + path.sep, ''), result.output);
     return { ...result, output, loaded: entries('load'), conflicts: entries('conflict'), sites: entries('read') };
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(dir, { recursive: true, force: true, maxRetries: 5 });
   }
 }

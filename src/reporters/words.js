@@ -52,5 +52,8 @@ export function caveats(result) {
   if (count('skipped')) notes.push(`Not tested, because the time limit ran out: ${plural(count('skipped'), 'date')}.`);
   if (count('flaky')) notes.push(`Failed once and then passed: ${plural(count('flaky'), 'date')}. That points to a flaky test, not to a date.`);
   if (result.conflicts.length) notes.push(`This version of ${result.conflicts.join(', ')} switches the shifted clock off, so results for Python may be wrong.`);
+  if (result.platform === 'win32' && result.clocks.includes('python')) {
+    notes.push('On Windows, Python cannot see the clocks change during a run. Check those dates on Linux or macOS.');
+  }
   return notes;
 }

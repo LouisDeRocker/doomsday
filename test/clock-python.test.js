@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { at, project } from './helpers.js';
 
-const PYTHON = process.env.PYTHON ?? 'python3';
+const PYTHON = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
 const has = (module) => spawnSync(PYTHON, ['-c', `import ${module}`]).status === 0;
 const skip = !has('sys') && 'python3 not found';
 const DATE = '2028-02-29T12:00:00Z';
@@ -32,6 +32,13 @@ print(time.strftime('%Y-%m-%d', time.strptime(time.ctime())))
 `);
   const lines = output.split('\n').filter((line) => /^\d/.test(line));
   assert.deepEqual(lines, Array(11).fill('2028-02-29'));
+});
+
+test('the time zone is applied', { skip }, async () => {
+  const code = 'import datetime, time\nprint(datetime.datetime.now().hour, time.localtime().tm_hour)\n';
+  for (const [tz, hour] of [['Asia/Tokyo', 21], ['America/New_York', 7], ['Asia/Kolkata', 17], ['UTC', 12]]) {
+    assert.equal((await evaluate(code, { tz })).output.trim(), `${hour} ${hour}`, tz);
+  }
 });
 
 test('datetime still behaves like datetime', { skip }, async () => {

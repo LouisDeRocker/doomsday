@@ -55,7 +55,8 @@
       if (!path.isAbsolute(file) || /[\\/]node_modules[\\/]npm[\\/]/.test(file)) continue;
       const relative = path.relative(root, file).split(path.sep).join('/');
       const site = `${relative}:${match[2]}`;
-      if (!relative.startsWith('..') && !relative.includes('node_modules/')) return site;
+      const outside = relative.startsWith('..') || path.isAbsolute(relative); // absolute: another drive
+      if (!outside && !relative.includes('node_modules/')) return site;
       dependency ??= site;
     }
     return dependency;
