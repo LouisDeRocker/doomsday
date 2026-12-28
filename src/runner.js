@@ -58,6 +58,7 @@ export async function run({ command, cwd, epoch, tz, clocks, pins = [], base = n
     DOOMSDAY_PINS: JSON.stringify(pins),
     DOOMSDAY_TRACE: trace ? '1' : '0',
   };
+  delete env.NODE_TEST_CONTEXT; // set inside a Node.js test: a nested test run would skip everything and pass
   for (const clock of clocks) Object.assign(env, clock.env({ env, epoch: epoch ?? Date.now(), tz }));
 
   try {
